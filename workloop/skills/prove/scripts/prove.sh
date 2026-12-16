@@ -5,7 +5,7 @@ set -euo pipefail
 WORKLOOP_DIR="${WORKLOOP_DIR:-./.workloop}"
 STORE="$WORKLOOP_DIR/store.json"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-STATE_SH="$SCRIPT_DIR/../state/state.sh"
+STATE_SH="$SCRIPT_DIR/../../state/scripts/state.sh"
 
 TARGET=""
 SKIP_CLEAN=0

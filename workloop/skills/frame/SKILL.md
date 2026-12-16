@@ -6,7 +6,7 @@ tags: [alignment, environment]
 
 # frame
 
-Run `skills/frame/frame.sh` before mutating files on a new task.
+Run `skills/frame/scripts/frame.sh` before mutating files on a new task.
 
 1. Pick the lightest `brief.mode` that fits: `explore` (loose thinking, `/prove` optional), `writing` (voice/taste focus), `research` (citation witnesses), or `strict` (code/ops).
 2. Read `.env` from `.workloop/store.json`—never guess OS, BSD vs GNU flags, Bash version, or PATH tools.

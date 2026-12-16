@@ -6,7 +6,7 @@ tags: [safety, budget, recovery]
 
 # guard
 
-`skills/guard/guard.sh` runs on `preToolUse` (bash) and `postToolUseFailure`.
+`skills/guard/scripts/guard.sh` runs on `preToolUse` (bash) and `postToolUseFailure`.
 
 1. Respect hard blocks on secret paths (`.ssh`, `.env`, keys), uncheckpointed destructive commands, Darwin BSD hazards (`sed -i`, `date -d`), unpruned `find ~`, and call budget ceilings.
 2. Never route around a guard block with a clever shell workaround.

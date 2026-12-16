@@ -6,7 +6,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 export WORKLOOP_DIR="$TMP/.workloop"
-STATE="$ROOT/skills/state/state.sh"
+STATE="$ROOT/skills/state/scripts/state.sh"
 mkdir -p "$WORKLOOP_DIR/views"
 cp "$ROOT/contract/fixture.code.json" "$WORKLOOP_DIR/store.json"
 

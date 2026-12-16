@@ -1,6 +1,6 @@
 # agent-plugins
 
-Cross-harness plugins following the [AgentPlugins](https://github.com/sigilco/agentplugins) v1 standard.
+Cross-harness plugins following the [Agent Plugins](https://agent-plugins.org/) 1.0.0 specification (with native Claude Code marketplace/plugin support).
 
 ## Plugins
 

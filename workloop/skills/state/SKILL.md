@@ -6,7 +6,7 @@ tags: [state, views, memory]
 
 # state
 
-All shared state lives in `.workloop/store.json`. Views (`views/*.txt`) are read-only 2D projections rendered by `skills/state/state.sh`.
+All shared state lives in `.workloop/store.json`. Views (`views/*.txt`) are read-only 2D projections rendered by `skills/state/scripts/state.sh`.
 
 1. Never hand-edit `views/*.txt`. Mutate `.workloop/store.json` via `state.sh set`, then run `state.sh render`.
 2. On `/sync`, run `state.sh sync` to move answered slots from `you.txt` into `.rules.taste[]`, flag contradictions, and re-render.

@@ -6,10 +6,10 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 export WORKLOOP_DIR="$TMP/.workloop"
-FRAME="$ROOT/skills/frame/frame.sh"
-STATE="$ROOT/skills/state/state.sh"
-GUARD="$ROOT/skills/guard/guard.sh"
-PROVE="$ROOT/skills/prove/prove.sh"
+FRAME="$ROOT/skills/frame/scripts/frame.sh"
+STATE="$ROOT/skills/state/scripts/state.sh"
+GUARD="$ROOT/skills/guard/scripts/guard.sh"
+PROVE="$ROOT/skills/prove/scripts/prove.sh"
 
 # 1. Seed + 8-way concurrent alloc-id stress test (0 collisions, 0 lost updates)
 "$FRAME" --mode strict --goal "Store stress test" >/dev/null

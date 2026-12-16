@@ -1,6 +1,6 @@
 # workloop
 
-Minimal plaintext workloop plugin following the [AgentPlugins](https://github.com/sigilco/agentplugins) v1 standard.
+Minimal plaintext workloop plugin following the [Agent Plugins](https://agent-plugins.org/) 1.0.0 specification (root `plugin.json` + `skills/<name>/{SKILL.md,scripts/}`), plus native Claude Code plugin/hook support.
 
 ## Install
 

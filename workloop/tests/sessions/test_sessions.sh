@@ -5,10 +5,10 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-FRAME="$ROOT/skills/frame/frame.sh"
-STATE="$ROOT/skills/state/state.sh"
-GUARD="$ROOT/skills/guard/guard.sh"
-PROVE="$ROOT/skills/prove/prove.sh"
+FRAME="$ROOT/skills/frame/scripts/frame.sh"
+STATE="$ROOT/skills/state/scripts/state.sh"
+GUARD="$ROOT/skills/guard/scripts/guard.sh"
+PROVE="$ROOT/skills/prove/scripts/prove.sh"
 
 # Session 1: coding.bugfix (strict mode, BSD guard, prove passes)
 S1="$TMP/s1"; mkdir -p "$S1"
