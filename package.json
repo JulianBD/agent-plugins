@@ -5,6 +5,7 @@
   "license": "MIT",
   "keywords": ["pi-package"],
   "pi": {
+    "extensions": ["./workloop/dev.pi/extension.ts"],
     "skills": ["./workloop/skills"],
     "prompts": ["./workloop/commands/*.md"]
   }
