@@ -6,7 +6,7 @@
     "name": "Julian Dorsey",
     "email": "hello@juliandorsey.com"
   },
-  "license": "Apache-2.0",
+  "license": "MIT",
   "repository": "https://github.com/JulianBD/agent-plugins",
   "keywords": ["workloop", "plaintext", "verification", "state", "guardrails"]
 }

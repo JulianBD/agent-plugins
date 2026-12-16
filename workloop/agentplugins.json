@@ -3,7 +3,7 @@
   "name": "workloop",
   "version": "0.1.0",
   "description": "Minimal plaintext workloop preventing common AI interaction failures.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "keywords": ["workloop", "plaintext", "verification", "state", "guardrails"],
   "commands": [
     {
