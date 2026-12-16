@@ -29,7 +29,12 @@ lock_release() {
 cmd_pre() {
   local cmd="${1:-}"
   if [ -z "$cmd" ] && [ ! -t 0 ]; then
-    cmd="$(cat)"
+    local raw; raw="$(cat)"
+    if echo "$raw" | jq -e '.tool_input.command' >/dev/null 2>&1; then
+      cmd="$(echo "$raw" | jq -r '.tool_input.command')"
+    else
+      cmd="$raw"
+    fi
   fi
 
   # 1. Secret / credential path containment
@@ -97,8 +102,13 @@ cmd_pre() {
 }
 
 cmd_fail() {
-  local tool="${1:-unknown}"
-  local sig="${2:-error}"
+  local tool="${1:-}" sig="${2:-}"
+  if [ -z "$tool" ] && [ ! -t 0 ]; then
+    local raw; raw="$(cat)"
+    tool="$(echo "$raw" | jq -r '.tool_name // "unknown"' 2>/dev/null || echo unknown)"
+    sig="$(echo "$raw" | jq -r '(.error // "error") | tostring | .[0:80]' 2>/dev/null || echo error)"
+  fi
+  tool="${tool:-unknown}"; sig="${sig:-error}"
   local key="${tool}|${sig}"
   [ ! -f "$STORE" ] && { echo "GUARD: no store.json"; exit 0; }
 
@@ -143,7 +153,7 @@ cmd_reset() {
 
 case "$SUBCMD" in
   pre) cmd_pre "${1:-}" ;;
-  fail) cmd_fail "${1:-unknown}" "${2:-error}" ;;
+  fail) cmd_fail "${1:-}" "${2:-}" ;;
   reset) cmd_reset ;;
   *) echo "guard.sh: unknown subcommand $SUBCMD" >&2; exit 2 ;;
 esac

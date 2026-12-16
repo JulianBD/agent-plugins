@@ -1,0 +1,12 @@
+{
+  "name": "workloop",
+  "version": "0.1.0",
+  "description": "Minimal plaintext workloop preventing common AI interaction failures.",
+  "author": {
+    "name": "Julian Dorsey",
+    "email": "hello@juliandorsey.com"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/JulianBD/agent-plugins",
+  "keywords": ["workloop", "plaintext", "verification", "state", "guardrails"]
+}

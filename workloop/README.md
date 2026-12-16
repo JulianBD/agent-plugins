@@ -2,6 +2,18 @@
 
 Minimal plaintext workloop plugin following the [AgentPlugins](https://github.com/sigilco/agentplugins) v1 standard.
 
+## Install
+
+```text
+/plugin install workloop --marketplace JulianBD/agent-plugins
+```
+
+Or via CLI:
+
+```bash
+claude plugin install workloop --marketplace JulianBD/agent-plugins
+```
+
 ## Structure
 
 - **3 commands**: `/frame`, `/sync`, `/prove`

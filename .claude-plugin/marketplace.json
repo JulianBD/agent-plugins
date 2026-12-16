@@ -1,0 +1,20 @@
+{
+  "name": "julianbd-agent-plugins",
+  "owner": {
+    "name": "Julian Dorsey",
+    "email": "hello@juliandorsey.com"
+  },
+  "metadata": {
+    "description": "Cross-harness AgentPlugins v1 plugins by JulianBD",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "workloop",
+      "source": "./workloop",
+      "description": "Minimal plaintext workloop preventing common AI interaction failures.",
+      "version": "0.1.0",
+      "keywords": ["workloop", "plaintext", "verification", "state", "guardrails"]
+    }
+  ]
+}
