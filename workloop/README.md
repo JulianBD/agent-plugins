@@ -25,8 +25,10 @@ claude plugin install workloop --marketplace JulianBD/agent-plugins
 
 ## Tests
 
+From the repository root:
+
 ```bash
-./tests/store/test_store.sh
-./tests/views/test_views.sh
-./tests/sessions/test_sessions.sh
+./tests/workloop/store/test_store.sh
+./tests/workloop/views/test_views.sh
+./tests/workloop/sessions/test_sessions.sh
 ```

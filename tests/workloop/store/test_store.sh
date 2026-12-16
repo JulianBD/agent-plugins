@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # WS-A tests: atomic store, 8-way concurrent alloc-id, conflict detection, guard traps, prove checks
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)/workloop"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

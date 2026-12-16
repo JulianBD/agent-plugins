@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # WS-C tests: 6 contrasting mock sessions proving composition, adaptability, and zero spin-loops
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)/workloop"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

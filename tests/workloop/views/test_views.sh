@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # WS-B tests: Plaintext React 2D viewport renderer across 40x14, 60x60, 80x30, 100x45 + stress overflow
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)/workloop"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 export WORKLOOP_DIR="$TMP/.workloop"
 STATE="$ROOT/skills/state/scripts/state.sh"
 mkdir -p "$WORKLOOP_DIR/views"
-cp "$ROOT/contract/fixture.code.json" "$WORKLOOP_DIR/store.json"
+cp "$ROOT/skills/state/references/fixture.code.json" "$WORKLOOP_DIR/store.json"
 
 assert_bounds() {
   local file="$1" maxw="$2" maxh="$3"
@@ -43,7 +43,7 @@ grep -Fq "... (+" "$WORKLOOP_DIR/views/state.txt" || { echo "FAIL: expected over
 echo "PASS ws-b.3: 120-char wrap + 40-row overflow folds cleanly into 40x12"
 
 # 4. Explore fixture render
-cp "$ROOT/contract/fixture.explore.json" "$WORKLOOP_DIR/store.json"
+cp "$ROOT/skills/state/references/fixture.explore.json" "$WORKLOOP_DIR/store.json"
 "$STATE" render >/dev/null
 assert_bounds "$WORKLOOP_DIR/views/hud.txt" 40 14
 assert_bounds "$WORKLOOP_DIR/views/state.txt" 60 30
