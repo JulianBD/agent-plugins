@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "turn": 2,
+  "seq": 4,
+  "brief": {
+    "goal": "Fix BSD sed portability bug in parser and verify tests catch regressions",
+    "mode": "strict",
+    "non_goals": ["No UI rewrite", "No dependency upgrades"],
+    "deliverables": ["parser.sh", "tests/test_parser.sh"],
+    "verify_cmds": ["bash tests/test_parser.sh"],
+    "budget": { "max_turns": 12, "max_calls": 40, "calls": 7 }
+  },
+  "env": {
+    "os": "Darwin",
+    "sed_flavor": "bsd",
+    "bash_ver": "3.2.57",
+    "git_branch": "main",
+    "dirty": false,
+    "checkpoint": "abc1234",
+    "tools": { "jq": true, "awk": true, "git": true, "curl": true }
+  },
+  "phases": [
+    { "id": "frame", "state": "done", "gate": false },
+    { "id": "edit", "state": "run", "gate": false },
+    { "id": "prove", "state": "todo", "gate": true }
+  ],
+  "rules": {
+    "required": ["portable sed", "exit code check"],
+    "deleted": ["legacy_hack"],
+    "banned_phrases": ["carrying a lot", "want me to dig deeper"],
+    "format": "bash",
+    "taste": [
+      { "key": "scope", "value": "minimal", "at": "2026-12-15" },
+      { "key": "shell", "value": "bash-3.2", "at": "2026-12-15" }
+    ],
+    "conflicts": []
+  },
+  "asks": [
+    { "id": "ask.strict.gate", "kind": "bool", "blocks": "prove", "prompt": "Require clean git tree before closing?", "answer": "" }
+  ],
+  "loops": [],
+  "views": [
+    { "name": "brief", "w": 60, "h": 60, "layout": ["header", "split:goal|rules", "list:deliverables", "list:non_goals"] },
+    { "name": "state", "w": 60, "h": 60, "layout": ["header", "bar:phases", "table:env", "list:asks", "list:log"] },
+    { "name": "proof", "w": 80, "h": 30, "layout": ["header", "table:checks", "table:witnesses", "list:conflicts"] },
+    { "name": "hud", "w": 40, "h": 14, "layout": ["header", "bar:phases", "list:asks"] }
+  ],
+  "proof": {
+    "status": "pending",
+    "checks": [
+      { "name": "test_parser", "ok": true, "detail": "4/4 passed" },
+      { "name": "clean_tree", "ok": true, "detail": "0 untracked" }
+    ],
+    "witnesses": [
+      { "ref": "parser.sh:12", "ok": true, "detail": "matched" }
+    ],
+    "clean_tree": true,
+    "at": "2026-12-15"
+  },
+  "log": [
+    { "turn": 1, "at": "2026-12-15", "summary": "framed task; detected Darwin BSD sed + Bash 3.2" },
+    { "turn": 2, "at": "2026-12-15", "summary": "synced taste rules (scope=minimal, shell=bash-3.2)" }
+  ]
+}

@@ -1,0 +1,20 @@
+# workloop
+
+Minimal plaintext workloop plugin following the [AgentPlugins](https://github.com/sigilco/agentplugins) v1 standard.
+
+## Structure
+
+- **3 commands**: `/frame`, `/sync`, `/prove`
+- **4 skills** (1 Bash 3.2 + `jq` + `awk` script each, `<= 250` lines):
+  - `skills/frame/` — environment preflight, `store.json` seeding, `you.txt` ambiguity gate
+  - `skills/state/` — atomic JSON store API + derived `WxH` 2D plaintext viewport renderer (default `60x60`)
+  - `skills/guard/` — secret/destructive/BSD hazard linting, hard budget cap, 2-fail stagnation breaker
+  - `skills/prove/` — verify commands, `path:line` + quote-window witnesses, required/deleted/banned-phrase checks, clean-tree audit
+
+## Tests
+
+```bash
+./tests/store/test_store.sh
+./tests/views/test_views.sh
+./tests/sessions/test_sessions.sh
+```

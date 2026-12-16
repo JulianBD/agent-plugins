@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "turn": 1,
+  "seq": 1,
+  "brief": {
+    "goal": "Think through modular note topologies without locking down a taxonomy yet",
+    "mode": "explore",
+    "non_goals": ["No code", "No formal spec yet"],
+    "deliverables": [],
+    "verify_cmds": [],
+    "budget": { "max_turns": 20, "max_calls": 60, "calls": 2 }
+  },
+  "env": {
+    "os": "Darwin",
+    "sed_flavor": "bsd",
+    "bash_ver": "3.2.57",
+    "git_branch": "none",
+    "dirty": false,
+    "checkpoint": "",
+    "tools": { "jq": true, "awk": true, "git": true, "curl": true }
+  },
+  "phases": [
+    { "id": "frame", "state": "done", "gate": false },
+    { "id": "explore", "state": "run", "gate": false }
+  ],
+  "rules": {
+    "required": [],
+    "deleted": [],
+    "banned_phrases": ["carrying a lot"],
+    "format": "plaintext",
+    "taste": [
+      { "key": "pacing", "value": "socratic", "at": "2026-12-15" }
+    ],
+    "conflicts": []
+  },
+  "asks": [],
+  "loops": [],
+  "views": [
+    { "name": "hud", "w": 40, "h": 14, "layout": ["header", "bar:phases", "list:log"] },
+    { "name": "state", "w": 60, "h": 30, "layout": ["header", "bar:phases", "list:log"] }
+  ],
+  "proof": {
+    "status": "skipped",
+    "checks": [],
+    "witnesses": [],
+    "clean_tree": true,
+    "at": "2026-12-15"
+  },
+  "log": [
+    { "turn": 1, "at": "2026-12-15", "summary": "opened explore mode (light 40x14 HUD, prove optional)" }
+  ]
+}

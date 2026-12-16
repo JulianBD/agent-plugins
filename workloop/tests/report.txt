@@ -1,0 +1,52 @@
+# workloop integration report (AgentPlugins v1)
+# status: ALL 14 CHECKS PASS (WS-A: 4/4 · WS-B: 4/4 · WS-C: 6/6)
+
+manifest.check ─────────────────────────────────────────────────────
+  name: workloop  version: 0.1.0  commands: 3 (cap 3)  skills: 4
+  universal capabilities only: skills, commands, hooks (0 Tier-1 warnings)
+
+script.budget (cap <= 250 lines each · Bash 3.2 syntax verified) ───
+  skills/frame/frame.sh        135 lines  OK
+  skills/state/state.sh        213 lines  OK
+  skills/guard/guard.sh        149 lines  OK
+  skills/prove/prove.sh        181 lines  OK
+  total: 678 lines across 4 scripts
+
+test.results (parallel run) ────────────────────────────────────────
+  WS-A (store)    4/4 PASS — 8-way alloc-id, you.txt sync+conflict, guard traps, 2-fail breaker
+  WS-B (views)    4/4 PASS — 40x14/60x60/80x30/100x45 bounds, live resize, 120-char + 40-row fold
+  WS-C (sessions) 6/6 PASS — coding.bugfix, explore.socratic, writing.voice,
+                             research.citations, recovery.stagnation, multi.compaction
+
+live.sample.1: views/hud.txt (40x14 viewport) ──────────────────────
+hud (strict)                    t2 c7/40
+========================================
+phases ---------------------------------
+x frame   o edit   .* prove
+asks -----------------------------------
+? ask.strict.gate [bool] Require clean
+git tree before closing?
+
+live.sample.2: views/brief.txt (60x60 viewport) ────────────────────
+brief (strict)                                      t2 c7/40
+============================================================
+goal ----------------------- | rules ----------------------
+Fix BSD sed portability bug  | scope=minimal               
+in parser and verify tests   | shell=bash-3.2              
+catch regressions            |                             
+deliverables -----------------------------------------------
+- parser.sh
+- tests/test_parser.sh
+non_goals --------------------------------------------------
+- No UI rewrite
+- No dependency upgrades
+
+live.sample.3: views/proof.txt (80x30 viewport) ────────────────────
+proof (strict)                                                          t2 c7/40
+================================================================================
+checks -------------------------------------------------------------------------
+PASS  test_parser  4/4 passed
+PASS  clean_tree  0 untracked
+witnesses ----------------------------------------------------------------------
+OK   parser.sh:12  matched
+conflicts ----------------------------------------------------------------------

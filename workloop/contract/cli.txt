@@ -1,0 +1,29 @@
+# workloop CLI contract (env var WORKLOOP_DIR defaults to ./.workloop)
+
+1. skills/frame/frame.sh [--mode strict|explore|writing|research] [--goal TEXT] [--viewport WxH]
+   - Probes OS, BSD/GNU sed, Bash version, PATH tools, git status, workspace root.
+   - Creates $WORKLOOP_DIR/store.json if missing; updates .env and .brief.
+   - Renders initial views/brief.txt and you.txt via state.sh.
+   - Exit 0 on success; exit 2 if strict mode and goal/verify_cmds missing when --check passed.
+
+2. skills/state/state.sh <subcmd> [args...]
+   - boot                     : prints 3-line resume pointer (mode, active phase, open asks, views).
+   - sync                     : parses answered slots from $WORKLOOP_DIR/you.txt -> .rules.taste[],
+                                detects rule conflicts, clears answered asks, increments turn, renders all views.
+   - render [view_name]       : renders all views (or one named view) to $WORKLOOP_DIR/views/<name>.txt at WxH.
+   - set <jq_expr>            : atomic locked jq mutation on store.json + validates JSON + logs optional note.
+   - alloc-id [prefix]        : atomic mkdir-locked sequence allocator -> prints <prefix><seq>.
+   - viewport <view> <WxH>    : updates view's w,h in store.json and re-renders that view.
+
+3. skills/guard/guard.sh <subcmd> [args...]
+   - pre [cmd_string]         : inspects bash command (arg or stdin). Exit 0 allow; exit 2 block with reason.
+                                Checks: secret paths, uncheckpointed destructive cmds, BSD/GNU hazards,
+                                unpruned find ~, hard call/turn budget ceiling.
+   - fail <tool> <err_sig>    : increments failure count for (tool|err_sig). Exit 0 (<2), exit 3 HARD STOP (>=2).
+   - reset                    : clears loop counters after a successful pivot.
+
+4. skills/prove/prove.sh [--target FILE] [--skip-clean]
+   - Runs .brief.verify_cmds[], witness path:line+quote check on --target, required/deleted/banned_phrases
+     checks on --target, and git clean-tree check.
+   - Writes .proof to store.json and renders views/proof.txt.
+   - Exit 0 on pass (or explore mode skipped); exit 1 on any failure.

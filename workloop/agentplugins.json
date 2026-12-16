@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sigilco/agentplugins/main/spec/v1/manifest.schema.json",
+  "name": "workloop",
+  "version": "0.1.0",
+  "description": "Minimal plaintext workloop preventing common AI interaction failures.",
+  "license": "Apache-2.0",
+  "keywords": ["workloop", "plaintext", "verification", "state", "guardrails"],
+  "commands": [
+    {
+      "name": "frame",
+      "description": "Preflight environment, seed store.json, render brief and you.txt",
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/frame/frame.sh"
+      }
+    },
+    {
+      "name": "sync",
+      "description": "Sync answered taste from you.txt to store.json and re-render WxH views",
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/state/state.sh sync"
+      }
+    },
+    {
+      "name": "prove",
+      "description": "Verify reality, witnesses, constraints, taste, and clean tree into proof.txt",
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/prove/prove.sh"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "frame",
+      "description": "Align intent, scope, and runtime environment before acting",
+      "path": "./skills/frame/SKILL.md",
+      "tags": ["alignment", "environment"]
+    },
+    {
+      "name": "state",
+      "description": "Maintain central JSON store and derived WxH plaintext views",
+      "path": "./skills/state/SKILL.md",
+      "tags": ["state", "views", "memory"]
+    },
+    {
+      "name": "guard",
+      "description": "Contain harm, catch platform hazards, and break retry loops",
+      "path": "./skills/guard/SKILL.md",
+      "tags": ["safety", "budget", "recovery"]
+    },
+    {
+      "name": "prove",
+      "description": "Verify reality, citations, constraints, and clean tree before done",
+      "path": "./skills/prove/SKILL.md",
+      "tags": ["verification", "provenance"]
+    }
+  ],
+  "hooks": {
+    "sessionStart": {
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/state/state.sh boot"
+      }
+    },
+    "preCompact": {
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/state/state.sh boot"
+      }
+    },
+    "preToolUse": {
+      "matcher": "bash",
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/guard/guard.sh pre"
+      }
+    },
+    "postToolUseFailure": {
+      "handler": {
+        "type": "command",
+        "command": "${PLUGIN_ROOT}/skills/guard/guard.sh fail"
+      }
+    }
+  }
+}

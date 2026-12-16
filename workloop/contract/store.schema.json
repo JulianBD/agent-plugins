@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "workloop.store",
+  "type": "object",
+  "required": ["version", "turn", "brief", "env", "phases", "rules", "asks", "loops", "views", "proof", "log"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "turn": { "type": "integer", "minimum": 0 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "brief": {
+      "type": "object",
+      "required": ["goal", "mode", "non_goals", "deliverables", "verify_cmds", "budget"],
+      "properties": {
+        "goal": { "type": "string" },
+        "mode": { "type": "string", "enum": ["strict", "explore", "writing", "research"] },
+        "non_goals": { "type": "array", "items": { "type": "string" } },
+        "deliverables": { "type": "array", "items": { "type": "string" } },
+        "verify_cmds": { "type": "array", "items": { "type": "string" } },
+        "budget": {
+          "type": "object",
+          "required": ["max_turns", "max_calls", "calls"],
+          "properties": {
+            "max_turns": { "type": "integer", "minimum": 1 },
+            "max_calls": { "type": "integer", "minimum": 1 },
+            "calls": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "properties": {
+        "os": { "type": "string" },
+        "sed_flavor": { "type": "string" },
+        "bash_ver": { "type": "string" },
+        "git_branch": { "type": "string" },
+        "dirty": { "type": "boolean" },
+        "checkpoint": { "type": "string" },
+        "tools": { "type": "object" }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state"],
+        "properties": {
+          "id": { "type": "string" },
+          "state": { "type": "string", "enum": ["todo", "run", "done", "ask", "block"] },
+          "gate": { "type": "boolean" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["required", "deleted", "banned_phrases", "taste", "conflicts"],
+      "properties": {
+        "required": { "type": "array", "items": { "type": "string" } },
+        "deleted": { "type": "array", "items": { "type": "string" } },
+        "banned_phrases": { "type": "array", "items": { "type": "string" } },
+        "format": { "type": "string" },
+        "taste": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "value", "at"],
+            "properties": {
+              "key": { "type": "string" },
+              "value": { "type": "string" },
+              "at": { "type": "string" }
+            }
+          }
+        },
+        "conflicts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "prompt"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["bool", "choice", "free"] },
+          "blocks": { "type": "string" },
+          "prompt": { "type": "string" },
+          "answer": { "type": "string" }
+        }
+      }
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sig", "count"],
+        "properties": {
+          "sig": { "type": "string" },
+          "count": { "type": "integer" },
+          "last_err": { "type": "string" }
+        }
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "w", "h", "layout"],
+        "properties": {
+          "name": { "type": "string" },
+          "w": { "type": "integer", "minimum": 24 },
+          "h": { "type": "integer", "minimum": 8 },
+          "layout": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "pass", "fail", "skipped"] },
+        "checks": { "type": "array", "items": { "type": "object" } },
+        "witnesses": { "type": "array", "items": { "type": "object" } },
+        "clean_tree": { "type": "boolean" },
+        "at": { "type": "string" }
+      }
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["turn", "at", "summary"],
+        "properties": {
+          "turn": { "type": "integer" },
+          "at": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}
