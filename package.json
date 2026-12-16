@@ -1,0 +1,11 @@
+{
+  "name": "julianbd-agent-plugins",
+  "version": "0.1.0",
+  "description": "Cross-harness Agent Plugins 1.0.0 collection by JulianBD",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./workloop/skills"],
+    "prompts": ["./workloop/commands/*.md"]
+  }
+}
