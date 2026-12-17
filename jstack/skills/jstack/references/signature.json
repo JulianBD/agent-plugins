@@ -1,0 +1,261 @@
+{
+  "doc": "The olog of jstack. A type is a box: its label is a noun phrase. A skill is an arrow with named, typed wires: it takes the wires of its dom, leaves the wires of its reads as they are, and gives the wires of its cod. `says` reads the arrow as one English sentence. `answers` names the responsibilities of references/responsibilities.md that the arrow meets. `by` says what holds an agent to the arrow: tool (desk.mjs refuses), person (a verdict or an answer), or prose (nothing but the text). The compose command of the tool of the research plugin checks that workflows.json typechecks against this file. scripts/map.mjs checks that each arrow has a skill folder, that each skill folder has an arrow or a form, and that each responsibility has an arrow.",
+  "types": {
+    "Words": "a message that the person typed, copied with no change",
+    "Reading": "a restatement of the goal and the problem, in the words of the agent",
+    "Brief": "a brief: the words of the person, the reading, the done checks and the limits",
+    "WholeBrief": "a brief that the gate found whole, with no ask that blocks the work",
+    "Terms": "a list of the names that the workspace and the field use for the thing",
+    "Context": "an account of earlier work on the topic, with its places",
+    "Inventory": "a list of facts of the machine and of the workspace, each with its place",
+    "Account": "an explanation of how a thing works, with its places",
+    "Record": "an account of why a thing is as it is, from what its authors wrote",
+    "Shape": "a set of named types and a layout, chosen from 2 that were compared",
+    "Finding": "an observation from a throwaway that settles one fork",
+    "Checkpoint": "a point that the workspace can return to",
+    "Candidate": "a result of work that no check has passed yet, with its rows",
+    "ProvedCandidate": "a candidate with a proof page from the tool",
+    "Proof": "a page of checks, each with what the tool saw",
+    "Attack": "a list of findings of a different agent, each with a run",
+    "Measure": "a number with its limit, its spread and what it does not show",
+    "Reach": "a list of what a change can break, with the one fact that makes it safe",
+    "Review": "a page that shows the person what changed and what waits",
+    "JudgedReview": "a review whose answers and verdicts the tool took",
+    "Rule": "a rule from an answer or a correction, with what enforces it",
+    "Resume": "a note that says where a run stopped and what comes next",
+    "History": "the sessions, the runs and the rules of the past",
+    "Problem": "a gap between an ask and a result, in 1 sentence with 1 witness"
+  },
+  "skills": {
+    "restate": {
+      "reads": { "words": "Words" }, "dom": {}, "cod": { "reading": "Reading" },
+      "deterministic": false, "skill": "restate", "by": "prose",
+      "says": "A message of the person has a restatement in the chat.",
+      "answers": ["read.intent", "protect.attention"]
+    },
+    "brief": {
+      "dom": { "words": "Words" }, "cod": { "brief": "Brief" },
+      "deterministic": false, "skill": "brief", "run": "scripts/desk.mjs open", "by": "tool",
+      "says": "A message of the person opens a brief that holds its exact words.",
+      "answers": ["read.intent", "preserve.constraints", "maintain.state", "respect.scope"]
+    },
+    "sharpen": {
+      "dom": { "brief": "Brief" }, "cod": { "brief": "Brief" },
+      "deterministic": false, "skill": "sharpen", "by": "prose",
+      "says": "A brief becomes a brief with a fixed statement, a test case and a thing to start from.",
+      "answers": ["read.intent", "verify.reality"]
+    },
+    "terms": {
+      "reads": { "brief": "Brief" }, "dom": {}, "cod": { "terms": "Terms" },
+      "deterministic": false, "skill": "terms", "by": "prose",
+      "says": "A brief has a list of the names that the workspace and the field use.",
+      "answers": ["calibrate.taste", "read.intent"]
+    },
+    "recall": {
+      "reads": { "brief": "Brief" }, "dom": {}, "cod": { "context": "Context" },
+      "deterministic": false, "skill": "recall", "by": "prose",
+      "says": "A brief has an account of the earlier work on its topic.",
+      "answers": ["maintain.state", "manage.budget"]
+    },
+    "survey": {
+      "reads": { "brief": "Brief" }, "dom": {}, "cod": { "inventory": "Inventory" },
+      "deterministic": false, "skill": "survey", "run": "scripts/desk.mjs open", "by": "tool",
+      "says": "A brief has an inventory of the machine and of the workspace.",
+      "answers": ["know.environment", "calibrate.taste", "epistemic.honesty"]
+    },
+    "ask": {
+      "reads": { "brief": "Brief" }, "dom": {}, "cod": {},
+      "deterministic": false, "skill": "ask", "run": "scripts/desk.mjs ask", "by": "tool",
+      "says": "A brief has asks: questions of taste that only the person can answer.",
+      "answers": ["read.intent", "protect.attention", "calibrate.taste"]
+    },
+    "gate": {
+      "dom": { "brief": "Brief" }, "cod": { "brief": "WholeBrief" },
+      "deterministic": true, "skill": "brief", "run": "scripts/desk.mjs brief", "by": "tool",
+      "says": "A brief passes the gate as a whole brief.",
+      "answers": ["read.intent", "preserve.constraints"]
+    },
+    "guard": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "checkpoint": "Checkpoint" },
+      "deterministic": false, "skill": "guard", "by": "prose",
+      "says": "A whole brief has a checkpoint that the workspace can return to.",
+      "answers": ["contain.harm", "know.environment"]
+    },
+    "how": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "account": "Account" },
+      "deterministic": false, "skill": "how", "by": "prose",
+      "says": "A whole brief has an account of how the thing works now.",
+      "answers": ["epistemic.honesty", "know.environment"]
+    },
+    "why": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "record": "Record" },
+      "deterministic": false, "skill": "why", "by": "prose",
+      "says": "A whole brief has a record of why the thing is as it is.",
+      "answers": ["epistemic.honesty"]
+    },
+    "shape": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "shape": "Shape" },
+      "deterministic": false, "skill": "shape", "by": "prose",
+      "says": "A whole brief has a shape: named types and a layout, chosen from 2.",
+      "answers": ["respect.scope", "calibrate.taste", "contain.harm"]
+    },
+    "prototype": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "finding": "Finding" },
+      "deterministic": false, "skill": "prototype", "by": "prose",
+      "says": "A whole brief has a finding from a throwaway that settles one fork.",
+      "answers": ["verify.reality", "read.intent", "manage.budget"]
+    },
+    "work": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "work", "run": "scripts/desk.mjs row", "by": "tool",
+      "says": "A whole brief is worked into a candidate, one checked unit at a time.",
+      "answers": ["respect.scope", "manage.budget", "maintain.state", "verify.reality"]
+    },
+    "stuck": {
+      "dom": { "candidate": "Candidate" }, "reads": { "brief": "WholeBrief" }, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "stuck", "by": "tool",
+      "says": "A candidate that met one obstacle 3 times becomes a candidate on a changed object.",
+      "answers": ["adapt.and.recover", "manage.budget"]
+    },
+    "prove": {
+      "dom": { "candidate": "Candidate" }, "reads": { "brief": "WholeBrief" }, "cod": { "candidate": "ProvedCandidate", "proof": "Proof" },
+      "deterministic": true, "skill": "prove", "run": "scripts/desk.mjs prove", "by": "tool",
+      "says": "A candidate is proved into a proved candidate and a proof page.",
+      "answers": ["verify.reality", "epistemic.honesty", "preserve.constraints", "respect.scope"]
+    },
+    "attack": {
+      "reads": { "brief": "WholeBrief", "candidate": "ProvedCandidate" }, "dom": {}, "cod": { "attack": "Attack" },
+      "deterministic": false, "skill": "attack", "by": "tool",
+      "says": "A proved candidate has an attack by a different agent, with a run for each finding.",
+      "answers": ["verify.reality", "epistemic.honesty", "manage.budget"]
+    },
+    "number": {
+      "reads": { "candidate": "ProvedCandidate" }, "dom": {}, "cod": { "measure": "Measure" },
+      "deterministic": false, "skill": "number", "by": "prose",
+      "says": "A proved candidate has a measure: a number with its limit and its spread.",
+      "answers": ["verify.reality", "epistemic.honesty"]
+    },
+    "blast": {
+      "reads": { "brief": "WholeBrief", "candidate": "ProvedCandidate" }, "dom": {}, "cod": { "reach": "Reach" },
+      "deterministic": false, "skill": "blast", "by": "prose",
+      "says": "A proved candidate has a reach: what the change can break.",
+      "answers": ["contain.harm", "respect.scope"]
+    },
+    "show": {
+      "reads": { "brief": "WholeBrief", "candidate": "ProvedCandidate", "proof": "Proof" }, "dom": {}, "cod": { "review": "Review" },
+      "deterministic": false, "skill": "show", "run": "scripts/desk.mjs show", "by": "tool",
+      "says": "A proved candidate and its proof are shown as a review page.",
+      "answers": ["protect.attention", "epistemic.honesty", "maintain.state"]
+    },
+    "sync": {
+      "dom": { "review": "Review" }, "cod": { "review": "JudgedReview", "rule": "Dtry<Rule>" },
+      "deterministic": true, "skill": "sync", "run": "scripts/desk.mjs sync", "by": "person",
+      "says": "A review that the person wrote on becomes a judged review and rules.",
+      "answers": ["preserve.constraints", "calibrate.taste", "maintain.state", "adapt.and.recover"]
+    },
+    "pause": {
+      "dom": { "candidate": "Candidate" }, "reads": { "brief": "WholeBrief" }, "cod": { "resume": "Resume" },
+      "deterministic": false, "skill": "pause", "by": "prose",
+      "says": "A candidate in flight is paused into a resume note.",
+      "answers": ["maintain.state", "contain.harm"]
+    },
+    "pickup": {
+      "dom": { "resume": "Resume" }, "reads": { "brief": "WholeBrief" }, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "pickup", "by": "prose",
+      "says": "A resume note is picked up as the candidate that it left.",
+      "answers": ["maintain.state", "manage.budget", "epistemic.honesty"]
+    },
+    "split": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "part": "Dtry<WholeBrief>" },
+      "deterministic": false, "skill": "swarm", "by": "prose",
+      "says": "A whole brief is split into parts that share no file.",
+      "answers": ["contain.harm", "manage.budget"]
+    },
+    "copy": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "part": "Dtry<WholeBrief>" },
+      "deterministic": false, "skill": "arena", "by": "prose",
+      "says": "A whole brief is copied to several agents that do not see each other.",
+      "answers": ["verify.reality"]
+    },
+    "delegate": {
+      "dom": { "part": "WholeBrief" }, "cod": { "result": "ProvedCandidate" },
+      "deterministic": false, "skill": "delegate", "run": "scripts/desk.mjs open", "by": "tool",
+      "says": "A whole brief is handed to a new agent, which returns a proved candidate in its own run.",
+      "answers": ["manage.budget", "maintain.state", "epistemic.honesty", "contain.harm"]
+    },
+    "merge": {
+      "dom": { "result": "Dtry<ProvedCandidate>" }, "reads": { "brief": "WholeBrief" }, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "swarm", "by": "prose",
+      "says": "The results of the parts are merged into one candidate.",
+      "answers": ["maintain.state", "epistemic.honesty"]
+    },
+    "graft": {
+      "dom": { "result": "Dtry<ProvedCandidate>" }, "reads": { "brief": "WholeBrief" }, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "arena", "by": "prose",
+      "says": "One result is the base, and the best parts of the others are grafted onto it.",
+      "answers": ["verify.reality", "calibrate.taste"]
+    },
+    "checker": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "checker", "by": "prose",
+      "says": "A whole brief about a kind of work with no check gives a candidate check.",
+      "answers": ["verify.reality", "know.environment"]
+    },
+    "author": {
+      "reads": { "brief": "WholeBrief" }, "dom": {}, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "author", "by": "prose",
+      "says": "A whole brief about a skill gives a candidate skill.",
+      "answers": ["calibrate.taste", "protect.attention"]
+    },
+    "eval": {
+      "reads": { "candidate": "ProvedCandidate" }, "dom": {}, "cod": { "measure": "Measure" },
+      "deterministic": false, "skill": "eval", "by": "prose",
+      "says": "A proved candidate skill has a measure from a blind trial against the skill before it.",
+      "answers": ["verify.reality", "epistemic.honesty"]
+    },
+    "reflect": {
+      "reads": { "history": "History" }, "dom": {}, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "reflect", "by": "person",
+      "says": "The history of one session gives candidate lessons, each a row for the person.",
+      "answers": ["adapt.and.recover", "calibrate.taste"]
+    },
+    "profile": {
+      "reads": { "history": "History" }, "dom": {}, "cod": { "problem": "Dtry<Problem>" },
+      "deterministic": false, "skill": "profile", "by": "tool",
+      "says": "The history of many sessions gives problems, each with 1 witness.",
+      "answers": ["adapt.and.recover", "epistemic.honesty"]
+    },
+    "correct": {
+      "dom": { "problem": "Dtry<Problem>" }, "reads": { "history": "History" }, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "correct", "by": "prose",
+      "says": "Problems that returned give a candidate change that makes each one hard to repeat.",
+      "answers": ["adapt.and.recover", "preserve.constraints", "calibrate.taste"]
+    },
+    "prune": {
+      "reads": { "history": "History" }, "dom": {}, "cod": { "candidate": "Candidate" },
+      "deterministic": false, "skill": "prune", "by": "prose",
+      "says": "The rules and skills in force give a candidate with less text for agents.",
+      "answers": ["manage.budget", "protect.attention"]
+    }
+  },
+  "forms": {
+    "jstack": { "skill": "jstack", "doc": "The entry point: the desk, the layout of a run, the map of the skills, the rules." },
+    "log": { "skill": "log", "type": "Candidate", "doc": "The form of a row: one decision, claim, dead end, debt, concern, attack or lesson.", "answers": ["maintain.state", "epistemic.honesty", "protect.attention"] },
+    "plain": { "skill": "plain", "type": "Reading", "doc": "The last message again, in plain words.", "answers": ["protect.attention"] }
+  },
+  "facts": [
+    { "name": "proof.is.derived", "left": ["prove"], "right": ["prove", "prove"], "doc": "With no change to the files, a second prove gives the same proof page. The page holds no word of an agent." },
+    { "name": "review.is.derived", "left": ["show"], "right": ["show", "show"], "doc": "With no change to the notes and the same words for what changed, a second show gives the same review page." },
+    { "name": "sync.is.idempotent", "left": ["sync"], "right": ["sync", "sync"], "doc": "A second sync finds nothing new. An answer makes 1 rule." },
+    { "name": "pause.then.pickup", "left": [], "right": ["pause", "pickup"], "doc": "A paused run that is picked up is the candidate that was paused: no row is lost and none is made again." },
+    { "name": "sub.run.is.run", "left": ["work", "prove"], "right": ["delegate"], "doc": "The run of a delegate has the layout and the gates of a run. A parent reads it with the same tool." }
+  ],
+  "enabling": {
+    "reading": { "skill": "fractal-ingest:fractal-ingest", "doc": "Read one source for a person, card it, or study how its author writes." },
+    "research": { "skill": "research:research", "doc": "A research program around a ledger. A theorem needs a proof checker." },
+    "book": { "skill": "textbookify:textbookify", "doc": "A textbook, one chapter at a time, backwards from its reader." },
+    "close-read": { "skill": "textbookify:close-read", "doc": "A critic compares a draft with a model text." },
+    "style": { "skill": "fractal-ingest:fractal-ingest", "file": "references/style.md", "doc": "The plain style for text that the person reads." },
+    "compose": { "skill": "research:research", "file": "scripts/research.mjs", "doc": "The compose command checks workflows.json against this file." }
+  }
+}

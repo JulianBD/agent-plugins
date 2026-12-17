@@ -1,0 +1,157 @@
+filters:
+  and:
+    - 'file.inFolder("Desk")'
+formulas:
+  made: 'file.ctime.format("YYYY-MM-DD HH:mm")'
+  where: 'file.folder'
+properties:
+  question:
+    displayName: 'The question'
+  answer:
+    displayName: 'Your answer'
+  choices:
+    displayName: 'Choose from'
+  fields:
+    displayName: 'One word for each of'
+  blocks:
+    displayName: 'What waits for it'
+  says:
+    displayName: 'What the agent says'
+  verdict:
+    displayName: 'Your verdict (accept or deny)'
+  note:
+    displayName: 'Your note (why)'
+  check:
+    displayName: 'What the tool found'
+  evidence:
+    displayName: 'The place'
+  quote:
+    displayName: 'The words at the place'
+  why:
+    displayName: 'Why'
+  enforced_by:
+    displayName: 'What enforces it'
+  formula.made:
+    displayName: 'Made'
+  formula.where:
+    displayName: 'Folder'
+views:
+  - type: 'table'
+    name: 'Waiting on you'
+    filters:
+      and:
+        - 'type == "Ask"'
+        - 'status == "open"'
+    groupBy:
+      property: 'file.folder'
+      direction: 'ASC'
+    order:
+      - 'question'
+      - 'answer'
+      - 'choices'
+      - 'fields'
+      - 'kind'
+      - 'blocks'
+      - 'file.name'
+    sort:
+      - property: 'asked_at'
+        direction: 'ASC'
+    rowHeight: 'medium'
+  - type: 'table'
+    name: 'To judge'
+    filters:
+      and:
+        - 'type == "Row"'
+        - 'verdict.isEmpty()'
+        - 'kind == "claim" || kind == "decision" || kind == "lesson"'
+        - '!file.path.contains("/sub/")'
+    groupBy:
+      property: 'check'
+      direction: 'ASC'
+    order:
+      - 'says'
+      - 'verdict'
+      - 'note'
+      - 'evidence'
+      - 'quote'
+      - 'why'
+      - 'kind'
+      - 'file.folder'
+    sort:
+      - property: 'at'
+        direction: 'ASC'
+    rowHeight: 'medium'
+  - type: 'table'
+    name: 'Not settled'
+    filters:
+      and:
+        - 'type == "Row"'
+        - 'status == "open"'
+        - '!file.path.contains("/sub/")'
+    order:
+      - 'kind'
+      - 'says'
+      - 'due'
+      - 'file.folder'
+      - 'at'
+    sort:
+      - property: 'at'
+        direction: 'ASC'
+  - type: 'table'
+    name: 'Runs'
+    filters:
+      and:
+        - 'type == "Brief"'
+    order:
+      - 'file.folder'
+      - 'status'
+      - 'mode'
+      - 'created'
+      - 'proved_at'
+    sort:
+      - property: 'created'
+        direction: 'DESC'
+  - type: 'table'
+    name: 'Rules'
+    filters:
+      and:
+        - 'type == "Rule"'
+    order:
+      - 'name'
+      - 'rule'
+      - 'enforced_by'
+      - 'from'
+      - 'at'
+    sort:
+      - property: 'at'
+        direction: 'DESC'
+  - type: 'table'
+    name: 'Judged'
+    filters:
+      and:
+        - 'type == "Row"'
+        - '!verdict.isEmpty()'
+    groupBy:
+      property: 'verdict'
+      direction: 'ASC'
+    order:
+      - 'says'
+      - 'verdict'
+      - 'note'
+      - 'check'
+      - 'file.folder'
+      - 'judged_at'
+  - type: 'table'
+    name: 'Dead ends'
+    filters:
+      and:
+        - 'type == "Row"'
+        - 'kind == "dead end"'
+    groupBy:
+      property: 'reason'
+      direction: 'ASC'
+    order:
+      - 'says'
+      - 'reason'
+      - 'file.folder'
+      - 'at'

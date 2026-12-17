@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "jstack",
+  "version": "0.1.0",
+  "description": "The owner's working stack: a desk of typed notes in Obsidian as the entry and review surface, a tool that refuses what it can check, and 35 skills that compose as typed arrows.",
+  "keywords": [
+    "harness",
+    "desk",
+    "obsidian",
+    "review",
+    "ologs"
+  ],
+  "author": {
+    "name": "Julian Dorsey"
+  }
+}

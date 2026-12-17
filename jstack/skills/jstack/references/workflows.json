@@ -1,0 +1,96 @@
+{
+  "doc": "The workflows of jstack, as expressions over the arrows of signature.json. seq runs steps in order. par runs branches that share no written wire. map runs a step on each item of a collection wire, and the runs can go at the same time. A workflow here is what other stacks call a playbook: the tool checks that its steps fit, and a skill does not have to say the order again.",
+  "workflows": [
+    {
+      "name": "enter",
+      "doc": "From the words of the person to a brief that can start. The survey comes before the gate, so that no ask goes to the person for a fact that a file holds.",
+      "expr": { "seq": ["brief", "survey", "ask", "gate"] },
+      "dom": { "words": "Words" },
+      "cod": { "brief": "WholeBrief", "inventory": "Inventory" }
+    },
+    {
+      "name": "understand",
+      "doc": "Read only. How the thing works and why it is so, by 2 readers that do not write the same file.",
+      "expr": { "par": ["how", "why"] },
+      "dom": { "brief": "WholeBrief" },
+      "cod": { "brief": "WholeBrief", "account": "Account", "record": "Record" }
+    },
+    {
+      "name": "close",
+      "doc": "Each run ends the same way: the tool proves, the page shows, the person judges, the tool takes the verdicts.",
+      "expr": { "seq": ["prove", "show", "sync"] },
+      "dom": { "brief": "WholeBrief", "candidate": "Candidate" },
+      "cod": { "brief": "WholeBrief", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "run",
+      "doc": "The plain run: enter, set a checkpoint, work, close.",
+      "expr": { "seq": ["enter", "guard", "work", "close"] },
+      "dom": { "words": "Words" },
+      "cod": { "brief": "WholeBrief", "inventory": "Inventory", "checkpoint": "Checkpoint", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "careful-run",
+      "doc": "For work that is costly to undo: understand, settle the shape, work, prove, then a different agent attacks the proved candidate before the person sees it.",
+      "expr": { "seq": ["enter", "guard", "understand", "shape", "work", "prove", { "par": ["attack", "blast"] }, "show", "sync"] },
+      "dom": { "words": "Words" },
+      "cod": { "brief": "WholeBrief", "inventory": "Inventory", "checkpoint": "Checkpoint", "account": "Account", "record": "Record", "shape": "Shape", "candidate": "ProvedCandidate", "proof": "Proof", "attack": "Attack", "reach": "Reach", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "swarm",
+      "doc": "Many parts, one agent for each part, one merged candidate. The parts share no file, so the delegates run at the same time.",
+      "expr": { "seq": ["split", { "map": "delegate", "over": ["part"] }, "merge"] },
+      "dom": { "brief": "WholeBrief" },
+      "cod": { "brief": "WholeBrief", "candidate": "Candidate" }
+    },
+    {
+      "name": "arena",
+      "doc": "One brief, several agents that do not see each other, one base with grafts.",
+      "expr": { "seq": ["copy", { "map": "delegate", "over": ["part"] }, "graft"] },
+      "dom": { "brief": "WholeBrief" },
+      "cod": { "brief": "WholeBrief", "candidate": "Candidate" }
+    },
+    {
+      "name": "wide-run",
+      "doc": "A run whose work is a swarm.",
+      "expr": { "seq": ["enter", "guard", "swarm", "close"] },
+      "dom": { "words": "Words" },
+      "cod": { "brief": "WholeBrief", "inventory": "Inventory", "checkpoint": "Checkpoint", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "unstick",
+      "doc": "The third return of one obstacle: state it, change the object, then work on.",
+      "expr": { "seq": ["stuck", "close"] },
+      "dom": { "brief": "WholeBrief", "candidate": "Candidate" },
+      "cod": { "brief": "WholeBrief", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "resume",
+      "doc": "Take over a paused run and close it. Nothing that the earlier agent finished is made again.",
+      "expr": { "seq": ["pickup", "close"] },
+      "dom": { "brief": "WholeBrief", "resume": "Resume" },
+      "cod": { "brief": "WholeBrief", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "learn-from-a-session",
+      "doc": "Lessons of one session go to the person as rows. Only an accepted lesson becomes a rule.",
+      "expr": { "seq": ["reflect", "close"] },
+      "dom": { "brief": "WholeBrief", "history": "History" },
+      "cod": { "brief": "WholeBrief", "history": "History", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "learn-from-history",
+      "doc": "Problems of many sessions, each with a witness, then a change that makes the frequent ones hard to repeat.",
+      "expr": { "seq": ["profile", "correct", "close"] },
+      "dom": { "brief": "WholeBrief", "history": "History" },
+      "cod": { "brief": "WholeBrief", "history": "History", "candidate": "ProvedCandidate", "proof": "Proof", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    },
+    {
+      "name": "change-a-skill",
+      "doc": "A skill is changed in its own run and tried blind against the skill before it.",
+      "expr": { "seq": ["author", "prove", "eval", "show", "sync"] },
+      "dom": { "brief": "WholeBrief" },
+      "cod": { "brief": "WholeBrief", "candidate": "ProvedCandidate", "proof": "Proof", "measure": "Measure", "review": "JudgedReview", "rule": "Dtry<Rule>" }
+    }
+  ]
+}
