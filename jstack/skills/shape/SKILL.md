@@ -12,7 +12,7 @@ description: Settle the types and the layout of a change before any logic - the 
        ---> work/shape.md: the olog, the layout, what the other shape cost
 ```
 
-The rules for a type and an arrow are in the reference `olog-formalism.md` of the `fractal-ingest` skill of the `fractal-ingest` plugin.
+The rules for a type and an arrow are in `../jstack/references/olog-formalism.md`.
 
 1. **Trace.** List each file, folder and tool that the change touches. Read each one.
 2. **Boxes.** Name the types. A type is a singular noun phrase: "a run", "a row". Use the workspace's names.

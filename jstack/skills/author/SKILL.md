@@ -14,7 +14,7 @@ description: Write or change a skill in the layout and the voice of this stack -
                           ## Rules                  what the steps do not hold
                           **Reply:**                the form of the report
                     ---> 1 arrow in references/signature.json: reads, dom, cod, says, answers, by
-                    ---> node scripts/map.mjs check   and   the compose command
+                    ---> node scripts/map.mjs check   (the map, the type check of the workflows, the files that a text names)
 ```
 
 Text for an agent has a higher bar than text for a person. A sentence that does not help becomes an instruction that some later agent follows.
@@ -27,7 +27,7 @@ Text for an agent has a higher bar than text for a person. A sentence that does 
 6. **Rules** hold what is true in each step. **Reply** fixes the report.
 7. **Refer, do not repeat.** Another skill is named. A shared file is in the `jstack` skill, by relative path. Nothing names a path above the plugin.
 8. **Add the arrow.** Say in `by` what holds an agent to the skill. If the answer is `prose`, ask if the tool can hold a part of it.
-9. **Check.** `node ../jstack/scripts/map.mjs check`, the compose command on the 2 JSON files, and the style check of the `fractal-ingest` plugin on the text.
+9. **Check.** `node ../jstack/scripts/map.mjs check`, `node ../jstack/scripts/names.mjs`, and `node ../jstack/scripts/style-check.mjs <the SKILL.md>`. The plain style is in `../jstack/references/style.md`.
 10. **Try it** (the `eval` skill) before the person relies on it.
 
 ## Rules

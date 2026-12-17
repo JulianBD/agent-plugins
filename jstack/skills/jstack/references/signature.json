@@ -1,5 +1,5 @@
 {
-  "doc": "The olog of jstack. A type is a box: its label is a noun phrase. A skill is an arrow with named, typed wires: it takes the wires of its dom, leaves the wires of its reads as they are, and gives the wires of its cod. `says` reads the arrow as one English sentence. `answers` names the responsibilities of references/responsibilities.md that the arrow meets. `by` says what holds an agent to the arrow: tool (desk.mjs refuses), person (a verdict or an answer), or prose (nothing but the text). The compose command of the tool of the research plugin checks that workflows.json typechecks against this file. scripts/map.mjs checks that each arrow has a skill folder, that each skill folder has an arrow or a form, and that each responsibility has an arrow.",
+  "doc": "The olog of jstack. A type is a box: its label is a noun phrase. A skill is an arrow with named, typed wires: it takes the wires of its dom, leaves the wires of its reads as they are, and gives the wires of its cod. `says` reads the arrow as one English sentence. `answers` names the responsibilities of references/responsibilities.md that the arrow meets. `by` says what holds an agent to the arrow: tool (desk.mjs refuses), person (a verdict or an answer), or prose (nothing but the text). scripts/compose.mjs checks that workflows.json typechecks against this file. scripts/map.mjs checks that each arrow has a skill folder, that each skill folder has an arrow or a form, and that each responsibility has an arrow.",
   "types": {
     "Words": "a message that the person typed, copied with no change",
     "Reading": "a restatement of the goal and the problem, in the words of the agent",
@@ -251,11 +251,9 @@
     { "name": "sub.run.is.run", "left": ["work", "prove"], "right": ["delegate"], "doc": "The run of a delegate has the layout and the gates of a run. A parent reads it with the same tool." }
   ],
   "enabling": {
-    "reading": { "skill": "fractal-ingest:fractal-ingest", "doc": "Read one source for a person, card it, or study how its author writes." },
-    "research": { "skill": "research:research", "doc": "A research program around a ledger. A theorem needs a proof checker." },
-    "book": { "skill": "textbookify:textbookify", "doc": "A textbook, one chapter at a time, backwards from its reader." },
-    "close-read": { "skill": "textbookify:close-read", "doc": "A critic compares a draft with a model text." },
-    "style": { "skill": "fractal-ingest:fractal-ingest", "file": "references/style.md", "doc": "The plain style for text that the person reads." },
-    "compose": { "skill": "research:research", "file": "scripts/research.mjs", "doc": "The compose command checks workflows.json against this file." }
+    "style": { "file": "references/style.md", "run": "scripts/style-check.mjs", "doc": "The plain style for text that the person reads, and its check." },
+    "olog": { "file": "references/olog-formalism.md", "doc": "The rules for a type, an arrow and a fact." },
+    "compose": { "run": "scripts/compose.mjs", "doc": "Checks workflows.json against this file." },
+    "names": { "run": "scripts/names.mjs", "doc": "Checks each command and flag that a text names against the tool." }
   }
 }

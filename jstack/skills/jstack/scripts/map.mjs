@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkFlows } from './compose.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HUB = path.join(HERE, '..');
@@ -19,7 +20,7 @@ const sig = JSON.parse(fs.readFileSync(path.join(HUB, 'references', 'signature.j
 const needs = JSON.parse(fs.readFileSync(path.join(HUB, 'references', 'responsibilities.json'), 'utf8')).responsibilities;
 const flows = JSON.parse(fs.readFileSync(path.join(HUB, 'references', 'workflows.json'), 'utf8')).workflows;
 const want = process.argv[2] || 'all';
-if (!['all', 'skills', 'needs', 'rules', 'check'].includes(want)) { console.error(`no view "${want}". The views are: skills, needs, rules, check. With no argument: all.`); process.exit(1); }
+if (!['all', 'skills', 'needs', 'rules', 'check', 'docs'].includes(want)) { console.error(`no view "${want}". The views are: skills, needs, rules, check, docs. With no argument: all.`); process.exit(1); }
 const errors = [];
 
 const folders = fs.readdirSync(SKILLS).filter((d) => fs.existsSync(path.join(SKILLS, d, 'SKILL.md'))).sort();
@@ -56,6 +57,25 @@ for (const r of needs) if (!meets(r.name).some(([, a]) => a.by === 'tool' || a.b
 const inFlow = new Set(); const walk = (e) => { if (typeof e === 'string') inFlow.add(e); else for (const x of e.seq || e.par || [e.map || e.fold]) walk(x); };
 flows.forEach((w) => walk(w.expr));
 
+// the workflows typecheck against the arrows
+for (const l of checkFlows(sig, flows)) if (!l.ok) errors.push(`workflow ${l.text}`);
+
+// each file that a text names is in the plugin, and no text names a path of a workspace
+const PLUGIN = path.join(SKILLS, '..');
+const texts = [...folders.map((d) => [path.join(SKILLS, d), 'SKILL.md']), [PLUGIN, 'README.md'], [PLUGIN, 'AGENTS.md']];
+const docsDir = path.join(PLUGIN, 'docs');
+const walkDocs = (d) => { for (const e of fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []) { if (e.isDirectory()) walkDocs(path.join(d, e.name)); else if (e.name.endsWith('.md')) texts.push([d, e.name]); } };
+walkDocs(docsDir);
+for (const [dir, name] of texts) {
+  const where = path.relative(PLUGIN, path.join(dir, name)); const text = fs.readFileSync(path.join(dir, name), 'utf8');
+  for (const m of text.matchAll(/`((?:\.\.?\/)*(?:skills|scripts|references|assets|docs|hooks|guide)\/[\w./-]*\w)`/g)) {
+    const p = m[1]; if (/[<>*{]/.test(p)) continue;
+    if (!fs.existsSync(path.resolve(dir, p)) && !fs.existsSync(path.resolve(PLUGIN, p)) && !fs.existsSync(path.resolve(HUB, p))) errors.push(`${where}: names \`${p}\`, and no such file is in the plugin`);
+  }
+  for (const m of text.matchAll(/\]\((\.{1,2}\/[^)#\s]+)(?:#[^)]*)?\)/g)) if (!fs.existsSync(path.resolve(dir, decodeURI(m[1])))) errors.push(`${where}: links to ${m[1]}, and no such file is in the plugin`);
+  for (const m of text.matchAll(/`((?:Notes|Research|Books|Papers|plugins)\/[^`]*)`/g)) errors.push(`${where}: names \`${m[1]}\`, a path of a workspace. A plugin names only what it carries.`);
+}
+
 // ----------------------------------------------------------------- the views
 const pad = (s, n) => String(s).padEnd(n);
 if (want === 'all' || want === 'skills') {
@@ -91,6 +111,38 @@ if (want === 'all' || want === 'needs') {
 if (want === 'all' || want === 'rules') {
   const by = {}; for (const r of rules) { const k = (r[4] || '').split(/[:,. ]/)[0]; by[k] = (by[k] || 0) + 1; }
   console.log(`\nrules (${rules.length}): ${Object.entries(by).map(([k, n]) => `${n} held by ${k}`).join(', ')}`);
+}
+if (want === 'docs') {
+  const usageFile = path.join(HUB, 'references', 'usage.json');
+  const usage = fs.existsSync(usageFile) ? JSON.parse(fs.readFileSync(usageFile, 'utf8')).skills : {};
+  const w = (o) => Object.entries(o || {}).map(([k, t]) => `\`${k}: ${t}\``).join(', ') || 'nothing';
+  const inFlows = (n) => flows.filter((f) => { const seen = new Set(); const walkE = (e) => { if (typeof e === 'string') seen.add(e); else for (const x of e.seq || e.par || [e.map || e.fold]) walkE(x); }; walkE(f.expr); return seen.has(n); }).map((f) => f.name);
+  const out = ['# The skills of jstack', '',
+    'A program printed this page: `node skills/jstack/scripts/map.mjs docs`. Do not edit it. What a skill reads, takes and gives is in `skills/jstack/references/signature.json`. The words to type and the mistake to skip are in `skills/jstack/references/usage.json`. The full text of a skill is its `SKILL.md`.', '',
+    'How to read a section:', '',
+    '- **Reads** names the wires that the skill needs and leaves as they are. **Takes** names the wires that it uses up. **Gives** names the wires that it makes. A wire is a name and a type: [compose.md](./compose.md) says what the types are.',
+    '- **Held by** says what holds an agent to the skill: `tool` (the tool refuses or fails), `person` (your answer or verdict decides), or `prose` (nothing fails when an agent skips it).',
+    '- **You type** is a message that starts the skill. The line under it says which words do the work.', '',
+    `${folders.length} skills, in the order of the alphabet.`, ''];
+  for (const d of folders) {
+    const mine = arrows.filter(([, a]) => a.skill === d); const form = forms.find(([, f]) => f.skill === d); const u = usage[d];
+    if (!u) errors.push(`usage.json has no entry for the skill ${d}`);
+    out.push(`## ${d}`, '', head(d).desc || '', '');
+    if (u) out.push('**You type:**', '', '```text', u.say, '```', '', u.gloss, '');
+    for (const [n, a] of mine) {
+      out.push(`**The arrow \`${n}\`.** ${a.says}`, '', `- Reads: ${w(a.reads)}`, `- Takes: ${w(a.dom)}`, `- Gives: ${w(a.cod)}`, `- Held by: \`${a.by}\`${a.run ? `, through \`${a.run}\`` : ''}`, `- Answers: ${(a.answers || []).map((x) => '`' + x + '`').join(', ')}`, `- In the workflows: ${inFlows(n).map((x) => '`' + x + '`').join(', ') || 'none; it is used alone'}`, '');
+    }
+    if (!mine.length && form) out.push(`**A form, not an arrow.** ${form[1].doc}`, '');
+    if (u) out.push(`**The mistake to skip:** ${u.pitfall}`, '', `**In the guide:** [${u.step}](./guide/${u.step}.md). **The skill text:** [SKILL.md](../skills/${d}/SKILL.md).`, '');
+    if (u && !fs.existsSync(path.join(docsDir, 'guide', u.step + '.md'))) errors.push(`usage.json sends the skill ${d} to the step ${u.step}, and docs/guide/${u.step}.md does not exist`);
+  }
+  for (const k of Object.keys(usage)) if (!folders.includes(k)) errors.push(`usage.json has an entry for ${k}, and no such skill exists`);
+  const page = out.join('\n'); const file = path.join(docsDir, 'skills.md');
+  if (process.argv.includes('--check')) {
+    const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    if (old !== page) errors.push('docs/skills.md is old: run `node skills/jstack/scripts/map.mjs docs` to print it again');
+    else console.log('docs/skills.md is fresh');
+  } else { fs.mkdirSync(docsDir, { recursive: true }); fs.writeFileSync(file, page); console.log(`printed docs/skills.md: ${folders.length} skills`); }
 }
 if (errors.length) { console.log(''); for (const e of errors) console.log('error  ' + e); }
 console.log(`\n${folders.length} skills, ${arrows.length} arrows, ${forms.length} forms, ${flows.length} workflows, ${errors.length} errors`);

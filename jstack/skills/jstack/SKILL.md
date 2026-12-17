@@ -1,6 +1,6 @@
 ---
 name: jstack
-description: The owner's working stack and its entry point. A run is a folder of typed notes on a desk that the person reads in Obsidian - a brief with the person's exact words, asks that only the person answers, rows with evidence that the person judges, and a proof page that a tool writes. Use at the start of any task that writes files, when the person says desk, when you do not know which skill fits, and when a paused run goes on. Not for a question or a thought - answer those in the chat.
+description: The owner's working stack and its entry point. A run is a folder of typed notes on a desk that the person reads in Obsidian - a brief with the person's exact words, asks, rows with evidence that the person judges, and a proof page that a tool writes. Use at the start of any task that writes files, when the person says desk, and when you do not know which skill fits. Not for a question or a thought - answer those in the chat.
 ---
 
 # jstack
@@ -32,9 +32,9 @@ The chat carries the person's words in and 3 lines out. The desk carries the res
    |---|---|---|
    | thinks aloud, or asks a question | answer in the chat; `restate` if the aim is not clear | none |
    | wants a thing made, cheap to undo | `brief` in mode `loose`, then `work` | a brief and rows |
-   | wants a thing made that must be right | the workflow `run`. `careful-run` when the thing is a program, or is costly to undo: a different agent attacks it before you show it | the whole run |
+   | wants a thing made that must be right | the workflow `run`. `careful-run` when the thing is a program, or is costly to undo | the whole run |
 
-3. **Follow a workflow, not your own order.** `node scripts/map.mjs skills` prints each skill as an arrow and each workflow as a line. `references/workflows.json` holds them, and a program checks that the steps fit.
+3. **Follow a workflow, not your own order.** `node scripts/map.mjs skills` prints each skill as an arrow and each workflow as a line. `references/workflows.json` holds them, and `scripts/compose.mjs` checks that the steps fit.
 4. **Reply in 3 lines or fewer:** what changed for the person, and the page to open. Do not copy a page into the chat. Offer no list of next steps. While a run is open, a hook refuses a longer reply 1 time.
 
 ## A run
@@ -80,19 +80,16 @@ The name of a file is its type, and the path of a folder is its address. A run o
 | a skill to write or to try | `author`, `eval` |
 | a reply that the person cannot read | `plain` |
 
-Work of a special kind has its own plugin. Ask for it by name, inside a run of this one.
-
-- To read a source: the `fractal-ingest` plugin.
-- For a result that needs a proof checker: the `research` plugin.
-- For a chapter of a book: the `textbookify` plugin.
+Work of a special kind can have its own plugin: to read a long source, to run a research program with a proof checker, to write a book. Such plugins are not part of jstack. When one is installed, ask for it by name, inside a run of this one.
 
 ## Files of this skill
 
 - `scripts/desk.mjs`: the tool. `node scripts/desk.mjs help` lists its commands.
-- `scripts/map.mjs`: the map of skills, workflows and rules, computed from the files. It fails when they do not agree.
+- `scripts/map.mjs`: the map of skills, workflows and rules, computed from the files. `check` fails when they do not agree, when a workflow does not fit (`scripts/compose.mjs`), or when a text names a file that is not here.
+- `scripts/names.mjs`, `scripts/style-check.mjs`, `scripts/desk.test.sh`: checks of names, of style, and of the tool.
 - `references/rules.md`: the named rules, each with what holds an agent to it.
-- `references/signature.json`, `references/workflows.json`: the arrows and the workflows.
-- `references/responsibilities.json`: the 12 things that a harness must do, which the arrows answer.
+- `references/signature.json`, `references/workflows.json`, `references/responsibilities.json`: the arrows, the workflows, and the 12 needs that the arrows answer.
+- `references/style.md`, `references/olog-formalism.md`: the plain style, and the rules for a type and an arrow.
 - `assets/`: the files that `desk.mjs init` copies to make a desk.
 
 ## Rules

@@ -27,7 +27,7 @@ Verification comes before the work that it checks, and it is the skill that make
    | a program does a thing | a script that runs it on a fixed input and compares the output |
    | a text says what a file says | words found on named lines |
    | a text obeys a style | the style check of the workspace |
-   | a mathematical statement holds | a proof checker: the `research` plugin, by name |
+   | a mathematical statement holds | a proof checker, such as Agda or Lean, as a command that exits 0 |
    | a layout holds | a glob and a count |
    | a page looks right | a `you:` line; no script sees it |
 

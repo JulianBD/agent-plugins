@@ -25,18 +25,18 @@ Three things carry the design.
 
 1. **The surfaces are notes, and the chat is not the record.** A run is a folder of typed notes under `Desk/`. The folder of a note is its type and its properties are its fields. Obsidian shows them as tables, and the person answers and judges by typing in a cell.
 2. **Constraint and syntax before prose.** `desk.mjs` refuses what it can check. It refuses a brief with no check that can fail, an ask with a default, a quotation that is not on its lines, a statement that the person denied, a second audit pass with no new test, and a fourth attempt after one reason stopped 3.
-3. **Skills are arrows, and a workflow is a checked expression.** `references/signature.json` gives each skill typed wires and one English sentence. `references/workflows.json` joins them, and the compose command of the `research` plugin checks that the steps fit. A delegate works in a nested run with the same layout, and thus parallel work needs no lock.
+3. **Skills are arrows, and a workflow is a checked expression.** `references/signature.json` gives each skill typed wires and one English sentence. `references/workflows.json` joins them, and `skills/jstack/scripts/compose.mjs` checks that the steps fit. A delegate works in a nested run with the same layout, and thus parallel work needs no lock.
 
 ## Where it comes from
 
 | Source | What it gave |
 |---|---|
 | The error profile of 2026-12-15: 385 problems in the owner's sessions, in 12 groups | The 12 needs in `references/responsibilities.json`. Each arrow names the needs that it answers, and `map.mjs` fails when a need has only prose. |
-| The study of 10 reasoning traces in `Research/llm-problem-solving` | The rules that the profile did not have: a test case in the brief, one thing to start from, the stop rule for an audit, debts with a due point, change the object when stuck, a status that does not rise in a hand-over. |
+| A study of 10 reasoning traces that a lab released with its results on open problems in mathematics | The rules that the profile did not have: a test case in the brief, one thing to start from, the stop rule for an audit, debts with a due point, change the object when stuck, a status that does not rise in a hand-over. |
 | `pstack` by poteto | The moves and the size: restate, sharpen, the arena and the swarm, the decision row, the catch-up, correct at the highest level, prune by trial. |
 | `workloop` and the Pensieve vault | The surfaces: typed asks with no default, derived pages, one note for each term, a verdict that only the person writes. |
 
-The reading of `pstack` is in `Notes/pstack_poteto/` of the maths workspace, and the comparison of the sources is in `Notes/jstack-design/` there. This plugin was built in that workspace, in `plugins/`, where a link to it stays.
+The notes behind these 4 sources are in the owner's own workspace and are not part of this repository. What they led to is in [skills/jstack/references/rules.md](./skills/jstack/references/rules.md), where each rule names its source.
 
 ## What differs from pstack
 
