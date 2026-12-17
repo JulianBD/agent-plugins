@@ -26,7 +26,7 @@
       "name": "jstack",
       "source": "./jstack",
       "description": "The owner's working stack: a desk of typed notes in Obsidian as the entry and review surface, a tool that refuses what it can check, and 35 skills that compose as typed arrows.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "keywords": [
         "harness",
         "desk",
